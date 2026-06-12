@@ -1646,12 +1646,13 @@ def createWindsail(doc):
   windsail_mount_teeth.setExpression('Radius', f'2.5 mm') # TEETH RADIUS
   windsail_mount_teeth.setExpression('Height', f'3.4 mm')
 
-  windsail_mount_front = windsail_mount.newObject("PartDesign::SubtractiveCylinder", f'{windsail_mount.Label}_Front')
+  windsail_mount_front = windsail_mount.newObject("PartDesign::SubtractiveCone", f'{windsail_mount.Label}_Front')
   windsail_mount_front.AttachmentSupport = windshaft_axis
   windsail_mount_front.MapMode = 'ObjectXY'
   windsail_mount_front.setExpression('AttachmentOffset.Base.z', f'4.9 mm')
-  windsail_mount_front.setExpression('Radius', f'2.7 mm')
-  windsail_mount_front.setExpression('Height', f'50 mm')
+  windsail_mount_front.setExpression('Radius1', f'1.25 mm')
+  windsail_mount_front.setExpression('Radius2', f'2.7 mm')
+  windsail_mount_front.setExpression('Height', f'<<{windsail_mount.Label}_Base>>.Height - <<{windsail_mount.Label}_Base>>.AttachmentOffset.Base.z - AttachmentOffset.Base.z - 1 mm')
 
   windsail_mount_passthrough = windsail_mount.newObject("PartDesign::SubtractiveCylinder", f'{windsail_mount.Label}_Passthrough')
   windsail_mount_passthrough.AttachmentSupport = windshaft_axis
@@ -1666,8 +1667,8 @@ def createWindsail(doc):
   windsail_mount_arm.setExpression('AttachmentOffset.Base.x', f'3 mm')
   windsail_mount_arm.setExpression('AttachmentOffset.Base.y', f'-0.8 mm')
   windsail_mount_arm.setExpression('AttachmentOffset.Base.z', f'0.75 mm')
-  windsail_mount_arm.setExpression('Length', f'3 mm')
-  windsail_mount_arm.setExpression('Width', f'1.6 mm')
+  windsail_mount_arm.setExpression('Length', f'3 mm + 0.25 mm')
+  windsail_mount_arm.setExpression('Width', f'1.6 mm + 0.25 mm')
   windsail_mount_arm.setExpression('Height', f'1 mm')
 
   # FIXME: Link out of allowed scope but binder doesn't work as axis
